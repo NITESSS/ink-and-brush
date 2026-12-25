@@ -8,46 +8,73 @@ import starrynight from "../assets/paintings/Van_Gogh_-_Starry_Night_-_Google_Ar
 
 gsap.registerPlugin(useGSAP);
 
-function Hero() {
+function Hero({ introComplete })  {
   const container = useRef(null);
   const nightRoom = useRef(null);
   const painting = useRef(null);
 
   useGSAP(() => {
-    // Background Animation
-    const tl = gsap.timeline({
-      repeat: -1,
-      yoyo: true,
-      repeatDelay: 5,
-      delay: 3,
+  if (!introComplete) {
+    gsap.set(".quote-line, .hero-description", {
+      opacity: 0,
     });
 
-    tl.to(nightRoom.current, {
-      opacity: 1,
-      duration: 6,
-      ease: "sine.inOut",
-    });
+    return;
+  }
 
-    // Text Animation
-    gsap.from(".quote-line", {
+  // Background Animation
+  const tl = gsap.timeline({
+    repeat: -1,
+    yoyo: true,
+    repeatDelay: 5,
+    delay: 3,
+  });
+
+  tl.to(nightRoom.current, {
+    opacity: 1,
+    duration: 6,
+    ease: "sine.inOut",
+  });
+
+  // Quote Animation
+  gsap.fromTo(
+    ".quote-line",
+    {
       yPercent: 110,
       opacity: 0,
+    },
+    {
+      yPercent: 0,
+      opacity: 1,
       duration: 1.4,
-      stagger: 0.18,
+      stagger: 0.25,
       ease: "power3.out",
-      delay: 0.4,
-    });
+    }
+  );
 
-    gsap.from(".hero-description", {
+  // Description Animation
+  gsap.fromTo(
+    ".hero-description",
+    {
       y: 25,
       opacity: 0,
+    },
+    {
+      y: 0,
+      opacity: 1,
       duration: 1.2,
-      delay: 1.6,
+      delay: 0.9,
       ease: "power3.out",
-    });
+    }
+  );
 
-  }, { scope: container });
+}, {
+  scope: container,
+  dependencies: [introComplete],
+  revertOnUpdate: true,
+});
 
+  
   return (
     <section
       ref={container}
