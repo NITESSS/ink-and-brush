@@ -1,11 +1,13 @@
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+
 function App() {
   return (
-    <div className="min-h-screen bg-[#171d1b] flex items-center justify-center">
-      <h1 className="text-6xl font-serif text-white">
-        Ink & Brush
-      </h1>
-    </div>
-  )
+    <>
+      <Navbar />
+      <Hero />
+    </>
+  );
 }
 
-export default App
+export default App;
