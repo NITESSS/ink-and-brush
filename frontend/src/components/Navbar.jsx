@@ -3,11 +3,11 @@ import {
   Heart,
   ShoppingCart,
   User,
-  ChevronDown,
   ChevronRight,
 } from "lucide-react";
-
+import ExploreDropdown from "./ExploreDropdown";
 import HoverSlide from "./HoverSlide";
+
 
 function Navbar() {
   const navLinks = [
@@ -37,24 +37,24 @@ function Navbar() {
           </h1>
         </div>
 
-        {/* Navigation Links */}
-        <ul className="flex items-center gap-1">
-          {navLinks.map((link) => (
-            <li key={link}>
-              <button className="group px-5 py-4 bg-white/5 hover:bg-white/15 rounded-sm cursor-pointer transition-colors duration-300 text-xs font-semibold uppercase whitespace-nowrap">
+       {/* Navigation Links */}
+<ul className="flex items-center h-full gap-1">
+  {navLinks.map((link) =>
+    link === "Explore Art" ? (
+      <ExploreDropdown key={link} />
+    ) : (
+      <li key={link}>
+        <button className="group px-5 py-4 bg-white/5 hover:bg-white/15 rounded-sm cursor-pointer transition-colors duration-300 text-xs font-semibold uppercase whitespace-nowrap">
 
-                <HoverSlide>
-                  {link}
-                  {link === "Explore Art" && (
-                    <ChevronDown size={15} />
-                  )}
-                </HoverSlide>
+          <HoverSlide>
+            {link}
+          </HoverSlide>
 
-              </button>
-            </li>
-          ))}
-        </ul>
-
+        </button>
+      </li>
+    )
+  )}
+</ul>
         {/* Right Section */}
         <div className="flex items-center h-full">
 
