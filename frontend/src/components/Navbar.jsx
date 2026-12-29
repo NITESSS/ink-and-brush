@@ -8,7 +8,7 @@ import {
 import ExploreDropdown from "./ExploreDropdown";
 import HoverSlide from "./HoverSlide";
 
-
+import { useState, useEffect } from "react";
 function Navbar() {
   const navLinks = [
     "Home",
@@ -17,7 +17,23 @@ function Navbar() {
     "Collections",
     "About Us",
   ];
+const [scrolled, setScrolled] = useState(false);
 
+useEffect(() => {
+  const handleScroll = () => {
+    setScrolled(window.scrollY > 80);
+  };
+
+  handleScroll();
+
+  window.addEventListener("scroll", handleScroll, {
+    passive: true,
+  });
+
+  return () => {
+    window.removeEventListener("scroll", handleScroll);
+  };
+}, []);
   const icons = [
     { name: "Search", icon: Search },
     { name: "Wishlist", icon: Heart },
@@ -26,10 +42,21 @@ function Navbar() {
   ];
 
   return (
-    <header className="fixed top-5 left-5 right-5 z-50">
+   <header
+  className={`fixed z-50 transition-all duration-500 ease-in-out ${
+    scrolled
+      ? "top-0 left-0 right-0"
+      : "top-5 left-5 right-5"
+  }`}
+>
 
-      <nav className="flex items-center justify-between h-16 border border-white/30 rounded-md bg-transparent text-[#E8E4DC]">
-
+      <nav
+  className={`flex items-center justify-between h-16 text-[#E8E4DC] transition-all duration-500 ease-in-out ${
+    scrolled
+      ? "bg-[#171D1B]/85 backdrop-blur-xl border-b border-white/15 shadow-lg"
+      : "bg-transparent border border-white/30 rounded-md"
+  }`}
+>
         {/* Logo */}
         <div className="flex items-center h-full px-7 border-r border-white/30">
           <h1 className="text-2xl font-serif italic whitespace-nowrap">
@@ -92,10 +119,17 @@ function Navbar() {
       </nav>
 
       {/* Vertical Border Lines */}
-      <div className="absolute top-full left-0 h-screen w-px bg-white/25 pointer-events-none"></div>
+      <div
+  className={`absolute top-full left-0 h-screen w-px bg-white/25 pointer-events-none transition-opacity duration-500 ${
+    scrolled ? "opacity-0" : "opacity-100"
+  }`}
+/>
 
-      <div className="absolute top-full right-0 h-screen w-px bg-white/25 pointer-events-none"></div>
-
+<div
+  className={`absolute top-full right-0 h-screen w-px bg-white/25 pointer-events-none transition-opacity duration-500 ${
+    scrolled ? "opacity-0" : "opacity-100"
+  }`}
+/>
     </header>
   );
 }

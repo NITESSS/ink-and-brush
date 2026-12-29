@@ -166,6 +166,7 @@ function Hero({ introComplete })  {
         </p>
 
       </div>
+      
     </section>
   );
 }
