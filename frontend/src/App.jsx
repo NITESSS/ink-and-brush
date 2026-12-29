@@ -3,7 +3,7 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import OpeningAnimation from "./components/OpeningAnimation";
 import FeaturedArtworks from "./components/FeaturedArtworks";
-
+import SellArtwork from "./components/SellArtwork";
 function App() {
   const [introComplete, setIntroComplete] = useState(false);
 
@@ -20,6 +20,7 @@ function App() {
       <Hero introComplete={introComplete} />
 
       <FeaturedArtworks />
+      <SellArtwork />
     </>
   );
 }
