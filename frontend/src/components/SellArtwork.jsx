@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight } from "lucide-react";
+import {  ArrowRight } from "lucide-react";
 import studio from "../assets/sell-steps.png";
 
 const steps = [
